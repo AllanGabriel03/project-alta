@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.br.CPF;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
@@ -43,7 +43,7 @@ public class User {
 
     @NotNull
     @Column(name = "birth_date")
-    private Date birthDte;
+    private LocalDate birthDte;
 
     @NotBlank
     @Size(min = 11, max = 11)
