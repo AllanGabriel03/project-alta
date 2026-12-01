@@ -10,8 +10,8 @@ import org.hibernate.validator.constraints.br.CPF;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.time.LocalDate;
 import java.util.Collection;
-import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -49,7 +49,7 @@ public class User implements UserDetails {
 
     @NotNull
     @Column(name = "birth_date")
-    private Date birthDte;
+    private LocalDate birthDte;
 
     @NotBlank
     @Size(min = 11, max = 11)
