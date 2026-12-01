@@ -47,11 +47,9 @@ public class User implements UserDetails {
     @Column(name = "cpf", length = 11, nullable = false, unique = true)
     private String cpf;
 
-    @NotNull
     @Column(name = "birth_date")
     private LocalDate birthDte;
 
-    @NotBlank
     @Size(min = 11, max = 11)
     @Column(name = "phone_number", length = 11)
     private String phoneNumber;
@@ -60,6 +58,24 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     @Column(name = "role")
     private Role role;
+
+    public User(
+            String name,
+            String email,
+            String password,
+            String cpf,
+            LocalDate birthDte,
+            String phoneNumber,
+            Role role
+    ) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.cpf = cpf;
+        this.birthDte = birthDte;
+        this.phoneNumber = phoneNumber;
+        this.role = role;
+    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

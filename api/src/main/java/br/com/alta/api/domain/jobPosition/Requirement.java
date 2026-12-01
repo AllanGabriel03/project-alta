@@ -1,19 +1,20 @@
-package br.com.alta.api.domain.department;
+package br.com.alta.api.domain.jobPosition;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import java.util.UUID;
 
+import java.util.UUID;
 
 @Entity
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "departments")
-public class Department {
+
+@Table(name = "requirements")
+public class Requirement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -24,4 +25,10 @@ public class Department {
     @Column(name = "name", nullable = false)
     private String name;
 
+    @Column(name = "description", length = 2000)
+    private String description;
+
+    @NotBlank
+    @Column(name = "type", nullable = false)
+    private String type;
 }
