@@ -15,12 +15,20 @@ public class JobPositionRequirement {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("jobPositionId")
-    @JoinColumn(name = "job_position_id", nullable = false)
+    @JoinColumn(
+            name = "job_position_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_job_position_requirement_job_position")
+    )
     private JobPosition jobPosition;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("requirementId")
-    @JoinColumn(name = "requirement_id", nullable = false)
+    @JoinColumn(
+            name = "requirement_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_job_position_requirement_requirement")
+    )
     private Requirement requirement;
 
     @Column(name = "is_mandatory", nullable = false)

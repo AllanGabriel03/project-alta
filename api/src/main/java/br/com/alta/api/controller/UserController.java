@@ -18,11 +18,6 @@ import java.util.UUID;
 public class UserController {
     private final UserService userService;
 
-    @GetMapping
-    public ResponseEntity<String> test() {
-        return ResponseEntity.ok("A rota de teste de usuários está funcionando!");
-    }
-
     @GetMapping("/{id}")
     public ResponseEntity<UserResponseDTO> findById(@PathVariable UUID id) {
         return ResponseEntity.ok(userService.findById(id));
