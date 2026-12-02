@@ -23,6 +23,11 @@ public class UserController {
         return ResponseEntity.ok(userService.findById(id));
     }
 
+    @GetMapping("/me")
+    public ResponseEntity<UserResponseDTO> findAuthenticatedUser() {
+        return ResponseEntity.ok(userService.findAuthenticatedUser());
+    }
+
     @PostMapping
     public ResponseEntity<UserResponseDTO> createUser(@RequestBody @Valid CreateUserDTO dto) {
         UserResponseDTO userCreated = userService.createUser(dto);

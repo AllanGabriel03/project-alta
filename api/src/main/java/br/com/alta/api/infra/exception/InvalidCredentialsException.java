@@ -1,4 +1,4 @@
-package br.com.alta.api.exception;
+package br.com.alta.api.infra.exception;
 
 public class InvalidCredentialsException extends RuntimeException {
     public InvalidCredentialsException(String message) {

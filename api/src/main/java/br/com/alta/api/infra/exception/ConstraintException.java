@@ -1,4 +1,4 @@
-package br.com.alta.api.exception;
+package br.com.alta.api.infra.exception;
 
 public class ConstraintException extends RuntimeException {
     public ConstraintException(String message) {
