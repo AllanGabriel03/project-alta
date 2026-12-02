@@ -17,7 +17,11 @@ import java.util.UUID;
 @Table(name = "employees")
 public class Employee {
     @Id
+    @Column(name = "user_id")
+    private UUID userId;
+
     @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @MapsId
     @JoinColumn(
             name = "user_id",
             nullable = false,
