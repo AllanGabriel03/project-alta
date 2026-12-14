@@ -29,7 +29,7 @@ public class JobPositionService {
     }
 
     @Transactional
-    public JobPosition create(CreateJobPositionDTO dto) {
+    public JobPosition create(JobPositionRequestDTO dto) {
         if (jobPositionRepository.existsByNameIgnoreCase(dto.name())) {
             throw new ConstraintException("Já existe um cargo com este nome.");
         }
@@ -40,7 +40,7 @@ public class JobPositionService {
     }
 
     @Transactional
-    public JobPosition update(UUID id, CreateJobPositionDTO dto) {
+    public JobPosition update(UUID id, JobPositionRequestDTO dto) {
         JobPosition jobPosition = findById(id);
 
         boolean nameChanged = !jobPosition.getName().equalsIgnoreCase(dto.name());

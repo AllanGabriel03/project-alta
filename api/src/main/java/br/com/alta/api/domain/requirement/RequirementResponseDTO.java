@@ -1,4 +1,4 @@
-package br.com.alta.api.domain.jobPosition;
+package br.com.alta.api.domain.requirement;
 
 import java.util.UUID;
 

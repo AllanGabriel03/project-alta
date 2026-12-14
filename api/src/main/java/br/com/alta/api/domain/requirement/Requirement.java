@@ -1,5 +1,6 @@
-package br.com.alta.api.domain.jobPosition;
+package br.com.alta.api.domain.requirement;
 
+import br.com.alta.api.domain.jobPosition.JobPositionRequirement;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -31,14 +32,4 @@ public class Requirement {
 
     @OneToMany(mappedBy = "requirement")
     private Set<JobPositionRequirement> jobPositions = new HashSet<>();
-
-    public Requirement(String name, String description) {
-    this.name = name;
-    this.description = description;
-    }
-
-    public void update(String name, String description) {
-    this.name = name;
-    this.description = description;
-    }
 }

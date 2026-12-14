@@ -1,4 +1,4 @@
-package br.com.alta.api.domain.jobPosition;
+package br.com.alta.api.domain.requirement;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

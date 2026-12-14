@@ -3,7 +3,7 @@ package br.com.alta.api.domain.jobPosition;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public record UpdateRequirementDTO(
+public record JobPositionRequestDTO(
         @NotBlank(message = "O nome é obrigatório.")
         String name,
 
