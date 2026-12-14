@@ -1,5 +1,6 @@
 package br.com.alta.api.domain.jobPosition;
 
+import br.com.alta.api.domain.requirement.Requirement;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

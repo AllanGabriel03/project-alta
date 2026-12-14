@@ -10,9 +10,9 @@ public interface JobPositionMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "requirements", ignore = true)
-    JobPosition toEntity(CreateJobPositionDTO dto);
+    JobPosition toEntity(JobPositionRequestDTO dto);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "requirements", ignore = true)
-    void updateEntity(CreateJobPositionDTO dto, @MappingTarget JobPosition jobPosition);
+    void updateEntity(JobPositionRequestDTO dto, @MappingTarget JobPosition jobPosition);
 }

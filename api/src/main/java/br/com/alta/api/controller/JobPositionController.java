@@ -1,10 +1,6 @@
 package br.com.alta.api.controller;
 
-import br.com.alta.api.domain.jobPosition.CreateJobPositionDTO;
-import br.com.alta.api.domain.jobPosition.JobPosition;
-import br.com.alta.api.domain.jobPosition.JobPositionMapper;
-import br.com.alta.api.domain.jobPosition.JobPositionResponseDTO;
-import br.com.alta.api.domain.jobPosition.JobPositionService;
+import br.com.alta.api.domain.jobPosition.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -50,7 +46,7 @@ public class JobPositionController {
             summary = "Criar cargo",
             description = "Cadastra um novo cargo e retorna o recurso criado. Apenas administradores."
     )
-    public ResponseEntity<JobPositionResponseDTO> create(@RequestBody @Valid CreateJobPositionDTO dto) {
+    public ResponseEntity<JobPositionResponseDTO> create(@RequestBody @Valid JobPositionRequestDTO dto) {
         JobPosition jobPositionCreated = jobPositionService.create(dto);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -66,7 +62,7 @@ public class JobPositionController {
             description = "Atualiza o nome e a descrição do cargo e retorna o recurso atualizado. Apenas administradores."
     )
     public ResponseEntity<JobPositionResponseDTO> update(@PathVariable UUID id,
-                                                         @RequestBody @Valid CreateJobPositionDTO dto) {
+                                                         @RequestBody @Valid JobPositionRequestDTO dto) {
         return ResponseEntity.ok(jobPositionMapper.toResponseDTO(jobPositionService.update(id, dto)));
     }
 
