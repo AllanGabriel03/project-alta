@@ -58,6 +58,17 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(DataIntegrityException.class)
+    public ProblemDetail handleDataIntegrity(DataIntegrityException ex, HttpServletRequest request) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Violação de integridade de dados");
+        problem.setInstance(URI.create(request.getRequestURI()));
+        problem.setProperty("timestamp", System.currentTimeMillis());
+
+        return problem;
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidationExceptions(
             MethodArgumentNotValidException ex,

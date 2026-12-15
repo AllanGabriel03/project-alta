@@ -45,13 +45,23 @@ public class SecurityConfig {
     @Profile("dev")
     public SecurityFilterChain devSecurityFilterChain(HttpSecurity http) {
         http.authorizeHttpRequests(authorize -> {
-                    authorize.anyRequest().permitAll();
+                    authorize.requestMatchers(
+                            "/auth/login",
+                            "/error",
+                            "/docs/**",
+                            "/swagger-ui/**",
+                            "/v3/api-docs/**",
+                            "/h2/**"
+                    ).permitAll();
+
+                    authorize.anyRequest().authenticated();
                 })
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(exception -> exception.authenticationEntryPoint(jwtAuthenticationEntryPoint))
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .csrf(csrf -> csrf.disable());
-
-        http.headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()));
 
         return http.build();
     }

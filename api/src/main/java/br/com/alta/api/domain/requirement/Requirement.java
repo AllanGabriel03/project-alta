@@ -1,18 +1,24 @@
-package br.com.alta.api.domain.employee;
+package br.com.alta.api.domain.requirement;
 
+import br.com.alta.api.domain.jobPosition.JobPositionRequirement;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
 @Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "departments")
-public class Department {
+@Table(name = "requirements")
+public class Requirement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -23,11 +29,9 @@ public class Department {
     @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "active", nullable = false)
-    private boolean active;
+    @Column(name = "description", length = 2000)
+    private String description;
 
-    public void update(String name) {
-        this.name = name;
-    }
-
+    @OneToMany(mappedBy = "requirement")
+    private Set<JobPositionRequirement> jobPositions = new HashSet<>();
 }
