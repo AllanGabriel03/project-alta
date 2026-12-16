@@ -1,6 +1,7 @@
 package br.com.alta.api.domain.schelude;
 
 import br.com.alta.api.domain.employee.Employee;
+import br.com.alta.api.domain.shift.Shift;
 import br.com.alta.api.domain.user.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.AssertTrue;
@@ -8,6 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -16,6 +18,7 @@ import java.util.UUID;
 
 @Entity
 @Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(
@@ -85,18 +88,9 @@ public class ScheduleEntry {
 
     @PrePersist
     @PreUpdate
-    private void fillWeekStart() {
+    private void onBeforeSave() {
         if (workDate != null) {
             this.weekStart = workDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         }
-    }
-
-    public void reassign(ScheduleEntryType entryType, Shift shift) {
-        this.entryType = entryType;
-        this.shift = shift;
-    }
-
-    public void publish() {
-        this.status = ScheduleStatus.PUBLISHED;
     }
 }

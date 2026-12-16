@@ -1,5 +1,6 @@
 package br.com.alta.api.domain.schelude;
 
+import br.com.alta.api.domain.shift.Shift;
 import br.com.alta.api.domain.user.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
